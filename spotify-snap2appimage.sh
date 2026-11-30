@@ -21,7 +21,7 @@ _create_spotify_appimage() {
 	# DOWNLOAD THE SNAP PACKAGE
 	if ! test -f ./*.snap; then
 		if wget --version | head -1 | grep -q ' 1.'; then
-			wget -q --no-verbose --show-progress --progress=bar "$(echo "$DOWNLOADS_PAGE" | grep -i "$CHANNEL" | head -1 | sed 's/[()",{} ]/\n/g' | grep "^http")"
+			wget -q --no-verbose --show-progress --progress=bar "$(echo "$DOWNLOADS_PAGE" | grep -i "$CHANNEL" | head -1 | sed 's/[()",{} ]/\n/g' | grep "^http.*.snap$" | head -1)"
 		else
 			wget "$(echo "$DOWNLOADS_PAGE" | grep -i "$CHANNEL" | head -1 | sed 's/[()",{} ]/\n/g' | grep "^http")"
 		fi
